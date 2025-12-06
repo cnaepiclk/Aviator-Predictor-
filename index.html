@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator Professional Tool</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #111;
+            color: #fff;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- INTRO SCREEN STYLES --- */
+        #intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #000000 0%, #1a0000 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            text-align: center;
+        }
+
+        .logo-text {
+            font-size: 42px;
+            font-weight: 900;
+            color: #ff0040;
+            text-shadow: 0 0 15px rgba(255, 0, 64, 0.6);
+            margin-bottom: 5px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .sub-text {
+            font-size: 14px;
+            color: #ffffff;
+            margin-bottom: 50px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: bold;
+            opacity: 0.8;
+        }
+
+        /* IMAGE STYLE MODIFIED: Circle removed */
+        .intro-img {
+            width: 160px; /* Adjust image size if needed */
+            height: auto;
+            margin-bottom: 25px;
+            /* border-radius: 50%;  <-- REMOVED THIS LINE */
+            filter: drop-shadow(0 0 15px rgba(255, 0, 64, 0.5)); /* Better shadow for non-circle images */
+            animation: float 2.5s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .start-btn {
+            padding: 16px 50px;
+            font-size: 18px;
+            background: linear-gradient(45deg, #ff0040, #ff4d4d);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 25px rgba(255, 0, 64, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .start-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(255, 0, 64, 0.6);
+        }
+
+        .start-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* --- MAIN APP STYLES --- */
+        #main-app {
+            display: none;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        h2 {
+            color: #ffd700;
+            text-align: center;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-container {
+            background-color: #1e1e1e;
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #00ffff;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="time"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #444;
+            background-color: #2a2a2a;
+            color: #fff;
+            border-radius: 8px;
+            font-size: 18px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border 0.3s;
+        }
+        
+        input[type="time"]:focus {
+            border-color: #ff0040;
+        }
+        
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        .gen-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to right, #cc0000, #ff0000);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(204, 0, 0, 0.3);
+        }
+        .gen-btn:hover {
+            box-shadow: 0 6px 20px rgba(204, 0, 0, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Table Styles */
+        table {
+            width: 100%;
+            max-width: 600px;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background-color: #fff;
+            color: #000;
+            font-size: 14px;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 10px 5px;
+            text-align: center;
+        }
+        
+        thead tr {
+            background-color: #ffff00;
+            font-weight: bold;
+        }
+        
+        .col-start {
+            background-color: #e0ffff;
+            color: #008080;
+            font-weight: bold;
+        }
+        
+        .col-signal {
+            background-color: #ffffff;
+            color: #800080;
+            font-weight: bold;
+        }
+        
+        .col-win {
+            background-color: #ffff00;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #555;
+            font-size: 10px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- INTRO SCREEN -->
+    <div id="intro-screen">
+        <!-- Image without circle clipping -->
+        <img src="https://i.postimg.cc/NMpC0016/1001135223.png" class="intro-img" alt="App Logo">
+        
+        <div class="logo-text">AVIATOR<br>PREDICTOR</div>
+        <div class="sub-text">PROFESSIONAL PREDICTOR SERVICE</div>
+        
+        <button class="start-btn" onclick="enterApp()">START APP</button>
+    </div>
+
+    <!-- MAIN CALCULATOR APP -->
+    <div id="main-app" style="display: none;">
+        
+        <h2>Signal Generator</h2>
+
+        <div class="input-container">
+            <label for="time1">LOST Start Time (Time 1):</label>
+            <input type="time" id="time1" step="1">
+
+            <label for="time2">LOST End Time (Time 2):</label>
+            <input type="time" id="time2" step="1">
+
+            <button class="gen-btn" onclick="generateSignals()">Generate Signals</button>
+        </div>
+
+        <div id="resultsArea" style="width:100%; max-width:600px; display:none;">
+            <table id="signalTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Start Time</th>
+                        <th>Signal</th>
+                        <th>Win</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Data rows go here -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer">
+            Professional Predictor Service © 2024
+        </div>
+    </div>
+
+    <script>
+        function enterApp() {
+            document.getElementById('intro-screen').style.display = 'none';
+            document.getElementById('main-app').style.display = 'flex';
+        }
+
+        function generateSignals() {
+            const t1Input = document.getElementById('time1').value;
+            const t2Input = document.getElementById('time2').value;
+
+            if (!t1Input || !t2Input) {
+                alert("කරුණාකර Time 1 සහ Time 2 දෙකම ඇතුලත් කරන්න.");
+                return;
+            }
+
+            const datePrefix = "1970-01-01T";
+            const d1 = new Date(datePrefix + t1Input + (t1Input.length === 5 ? ":00" : ""));
+            const d2 = new Date(datePrefix + t2Input + (t2Input.length === 5 ? ":00" : ""));
+
+            let diff = d2 - d1;
+            if (diff < 0) {
+                diff += 24 * 60 * 60 * 1000; 
+            }
+
+            const tableBody = document.querySelector("#signalTable tbody");
+            tableBody.innerHTML = ""; 
+
+            let currentSignalTime = d2.getTime(); 
+
+            for (let i = 1; i <= 20; i++) {
+                currentSignalTime += diff;
+                let startTimeVal = currentSignalTime - (25 * 1000);
+
+                let signalDateObj = new Date(currentSignalTime);
+                let startDateObj = new Date(startTimeVal);
+
+                let signalStr = formatTime(signalDateObj);
+                let startStr = formatTime(startDateObj);
+
+                const row = `
+                    <tr>
+                        <td>${i}</td>
+                        <td class="col-start">${startStr}</td>
+                        <td class="col-signal">${signalStr}</td>
+                        <td class="col-win"></td>
+                    </tr>
+                `;
+                tableBody.insertAdjacentHTML('beforeend', row);
+            }
+
+            document.getElementById('resultsArea').style.display = "block";
+        }
+
+        function formatTime(dateObj) {
+            let h = dateObj.getHours().toString().padStart(2, '0');
+            let m = dateObj.getMinutes().toString().padStart(2, '0');
+            let s = dateObj.getSeconds().toString().padStart(2, '0');
+            return `${h}:${m}:${s}`;
+        }
+    </script>
+
+</body>
+</html>
